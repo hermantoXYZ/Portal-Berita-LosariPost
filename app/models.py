@@ -1,4 +1,5 @@
 import os
+from app.utils_img import compress_featured_image
 import uuid
 from django.db import models
 from django.contrib.auth.models import User
@@ -7,6 +8,7 @@ from django.utils import timezone
 from django.utils.text import slugify
 from django.urls import reverse
 from django.core.validators import MinValueValidator, MaxValueValidator
+from django.core.files.base import ContentFile
 
 # Create your models here.
 User.add_to_class("__str__", lambda self: f"{self.username} - {self.first_name}")
@@ -136,12 +138,10 @@ class Topic(models.Model):
         return self.name
 
 def rename_featured_image(instance, filename):
-    ext = filename.split('.')[-1]
     title_slug = slugify(instance.title)
     timestamp = timezone.now().strftime('%Y%m%d%H%M%S')
-    new_filename = f"{title_slug}_{timestamp}.{ext}"
+    new_filename = f"{title_slug}_{timestamp}.jpg"
     return os.path.join('articles/featured_images/', new_filename)
-
 
 class Article(models.Model):
 
@@ -170,10 +170,39 @@ class Article(models.Model):
         ordering = ['-created_at']
 
     def save(self, *args, **kwargs):
-        if not self.slug:
-            self.slug = slugify(self.title)
         if not self.unique_id:
             self.unique_id = uuid.uuid4().hex[:7]
+
+        if not self.slug:
+            base_slug = slugify(self.title)
+            slug_candidate = base_slug
+            qs = Article.objects.filter(slug=slug_candidate).exclude(pk=self.pk)
+            if qs.exists():
+                slug_candidate = f"{base_slug}-{self.unique_id}"
+            self.slug = slug_candidate
+
+        # Cek apakah ada gambar baru yang diupload
+        is_new_image = False
+        if self.pk:
+            try:
+                old_instance = Article.objects.get(pk=self.pk)
+                if old_instance.featured_image != self.featured_image:
+                    is_new_image = True
+            except Article.DoesNotExist:
+                is_new_image = True
+        else:
+            is_new_image = bool(self.featured_image)
+
+        # Kompres gambar sebelum disimpan ke disk
+        if is_new_image and self.featured_image:
+            compressed = compress_featured_image(self.featured_image)
+            if compressed:
+
+                filename = os.path.basename(self.featured_image.name)
+                base_name = os.path.splitext(filename)[0]
+                new_filename = f"{base_name}.jpg"
+                self.featured_image.save(new_filename, ContentFile(compressed.read()), save=False)
+
         super().save(*args, **kwargs)
 
     def __str__(self):
