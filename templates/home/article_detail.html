@@ -1,5 +1,5 @@
 {% extends 'home/base.html' %}
-{% block title %}{{ article.title }} - {{ web_title }}{% endblock %}
+{% block title %}{{ article.title }} - LosariPost{% endblock %}
 {% block description %}{{ article.excerpt }}{% endblock %}
 {% block meta %}<meta name="description" content="{{ article.content|striptags|truncatechars:160 }}">
     <meta name="keywords" content="Tegas, Cepat, Berimbang, Berita Makassar, Berita Indonesia, {{ article.category }}, Makassar terkini, berita terbaru {{ article.category }}">
@@ -28,7 +28,6 @@
                     <div class="article-meta">
                         <span><i class="fas fa-user"></i>{{ article.author.username }}</span>
                         <span><i class="fas fa-calendar-alt"></i>{{ article.created_at|date:'d F Y' }}</span>
-                        <span><i class="fas fa-eye"></i>{{ article.views_count }} </span>
                     </div>
                     <figure class="article-image">
                         <img src="{{ article.featured_image.url }}" alt="{{ article.title }}">

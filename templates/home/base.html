@@ -19,12 +19,12 @@
         <header>
             <div class="top-bar">
                 <div class="logo">
-                    <a href="/"><img src="/media/logo/logo.png" alt="LosariPost.com Logo"></a>
+                    <a href="/"><img src="/media/logo/losaripost.png" alt="LosariPost.com Logo"></a>
                 </div>
                 <div class="header-right">
                     <div class="social-media">
-                        <a href="https://web.facebook.com/losaripost"><i class="fab fa-facebook-f"></i></a>
-                        <a href="http://instagram.com/losaripost"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/profile.php?id=61589098440020"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://instagram.com/losaripost"><i class="fab fa-instagram"></i></a>
                         <a href="https://x.com/losaripost"><i class="fab fa-twitter"></i></a>
                         <a href="#"><i class="fas fa-rss"></i></a>
                     </div>
@@ -34,10 +34,19 @@
 </form>
 </div>
                 <div class="mobile-icons">
-                    <a href="#"><i class="fas fa-search" style="color: #000;"></i></a>
-                    <a href="#"><i class="fas fa-bars" style="color: #000;"></i></a>
+                    <a href="#" id="mobile-search-toggle" aria-label="Buka pencarian"><i class="fas fa-search" style="color: #000;"></i></a>
                 </div>
             </div>
+
+            <!-- Mobile Search Bar (tersembunyi, muncul saat ikon search diklik) -->
+            <div class="mobile-search-bar" id="mobile-search-bar">
+                <form method="get" action="{% url 'article_list' %}" class="mobile-search-form">
+                    <input type="text" name="search" placeholder="Cari artikel..." value="{{ search_query|default:'' }}" id="mobile-search-input" autocomplete="off">
+                    <button type="submit"><i class="fas fa-search"></i></button>
+                    <button type="button" id="mobile-search-close"><i class="fas fa-times"></i></button>
+                </form>
+            </div>
+
             <nav>
                 <ul>
                     <li><a href="/">Home</a></li>
