@@ -64,9 +64,20 @@
                 </ul>
             </nav>
         </header>
-        <div class="banner">
-            <img src="/media/banner/banner1.jpg" alt="Banner Iklan">
-        </div>
+       {% if ads_header %}
+<section class="header-ads" aria-label="Iklan Header">
+    {% for ad in ads_header %}
+    <div class="header-ad-item">
+        <a href="{{ ad.target_url|default:'#' }}" {% if ad.open_new_tab %}target="_blank" rel="noopener noreferrer"{% endif %} title="{{ ad.title }}">
+            {% if ad.image %}
+            <img src="{{ ad.image.url }}" alt="{{ ad.title }}" loading="lazy">
+            {% endif %}
+            <span class="header-ad-badge">Iklan</span>
+        </a>
+    </div>
+    {% endfor %}
+</section>
+{% endif %}
 {% block content %}{% endblock %}
 </div> 
 <script src="main.js"></script>

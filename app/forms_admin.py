@@ -1,6 +1,6 @@
 from django import forms
 from django.utils import timezone
-from .models import Page, Article, UserAnggota, UserAdmin, Topic
+from .models import Page, Article, UserAnggota, UserAdmin, Topic, Advertisement
 from django_summernote.widgets import SummernoteWidget, SummernoteInplaceWidget
 tgl_now = timezone.now()
 
@@ -112,4 +112,40 @@ class formTopicCreate(forms.ModelForm):
         widgets = {
             'name': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Masukan Judul Topik'}),
             'slug': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Slug'}),
+        }
+
+
+class formAdvertisementCreate(forms.ModelForm):
+    class Meta:
+        model = Advertisement
+        fields = ['title', 'advertiser', 'image', 'target_url', 'open_new_tab', 'position', 'order', 'is_active', 'start_date', 'end_date']
+        widgets = {
+            'title': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Judul / Nama Kampanye'}),
+            'advertiser': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Nama Pengiklan (Opsional)'}),
+            'image': forms.FileInput(attrs={'class': 'form-control'}),
+            'target_url': forms.URLInput(attrs={'class': 'form-control', 'placeholder': 'https://...'}),
+            'open_new_tab': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
+            'position': forms.Select(attrs={'class': 'form-control'}),
+            'order': forms.NumberInput(attrs={'class': 'form-control'}),
+            'is_active': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
+            'start_date': forms.DateTimeInput(attrs={'class': 'form-control', 'type': 'datetime-local'}, format='%Y-%m-%dT%H:%M'),
+            'end_date': forms.DateTimeInput(attrs={'class': 'form-control', 'type': 'datetime-local'}, format='%Y-%m-%dT%H:%M'),
+        }
+
+
+class formAdvertisementEdit(forms.ModelForm):
+    class Meta:
+        model = Advertisement
+        fields = ['title', 'advertiser', 'image', 'target_url', 'open_new_tab', 'position', 'order', 'is_active', 'start_date', 'end_date']
+        widgets = {
+            'title': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Judul / Nama Kampanye'}),
+            'advertiser': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Nama Pengiklan (Opsional)'}),
+            'image': forms.FileInput(attrs={'class': 'form-control'}),
+            'target_url': forms.URLInput(attrs={'class': 'form-control', 'placeholder': 'https://...'}),
+            'open_new_tab': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
+            'position': forms.Select(attrs={'class': 'form-control'}),
+            'order': forms.NumberInput(attrs={'class': 'form-control'}),
+            'is_active': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
+            'start_date': forms.DateTimeInput(attrs={'class': 'form-control', 'type': 'datetime-local'}, format='%Y-%m-%dT%H:%M'),
+            'end_date': forms.DateTimeInput(attrs={'class': 'form-control', 'type': 'datetime-local'}, format='%Y-%m-%dT%H:%M'),
         }

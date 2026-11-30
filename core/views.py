@@ -9,14 +9,10 @@ from django.utils.text import slugify
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 
 
-# tanggal_now = timezone.now()
-
 def custom_404(request, exception):
     return render(request, "home/404.html", status=404)
 
 def index(request):
-
-    # filter_published = {'status': 'published', 'created_at__lte': tanggal_now}
     all_articles = Article.objects.filter( status='published', created_at__lte=timezone.now() ).order_by('-created_at')
     headline_articles = Article.objects.filter(is_headline=True, status='published', created_at__lte=timezone.now()).order_by('-created_at')[:6]
     makassar_raya_articles = Article.objects.filter(category__slug='makassar-raya', status='published', created_at__lte=timezone.now()).order_by('-created_at')[:4]

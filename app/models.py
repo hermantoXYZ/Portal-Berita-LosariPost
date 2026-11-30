@@ -226,3 +226,41 @@ class Page(models.Model):
 
     def __str__(self):
         return self.title
+
+
+def rename_ad_image(instance, filename):
+    ext = filename.split('.')[-1]
+    title_slug = slugify(instance.title)
+    timestamp = timezone.now().strftime('%Y%m%d%H%M%S')
+    new_filename = f"{title_slug}_{timestamp}.{ext}"
+    return os.path.join('ads/banners/', new_filename)
+
+
+class Advertisement(models.Model):
+    POSITION_CHOICES = (
+        ('header', 'Header / Atas (Leaderboard)'),
+        ('sidebar', 'Sidebar / Samping'),
+        ('in_article', 'Di Dalam Artikel'),
+        ('footer', 'Footer / Bawah'),
+        ('popup', 'Popup / Melayang'),
+    )
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    title = models.CharField(max_length=150, verbose_name="Judul / Nama Kampanye Iklan")
+    advertiser = models.CharField(max_length=100, blank=True, null=True, verbose_name="Nama Pengiklan / Klien")
+    image = models.ImageField(upload_to=rename_ad_image, verbose_name="Banner Iklan")
+    target_url = models.URLField(max_length=500, verbose_name="Link Tujuan (URL)")
+    open_new_tab = models.BooleanField(default=True, verbose_name="Buka di Tab Baru")
+    position = models.CharField(max_length=20, choices=POSITION_CHOICES, default='sidebar', verbose_name="Posisi Iklan")
+    order = models.PositiveIntegerField(default=0, verbose_name="Urutan Tampil")
+    is_active = models.BooleanField(default=True, verbose_name="Status Aktif")
+    start_date = models.DateTimeField(default=timezone.now, verbose_name="Tanggal Mulai Tayang")
+    end_date = models.DateTimeField(blank=True, null=True, verbose_name="Tanggal Berakhir (Opsional)")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = "Iklan"
+        verbose_name_plural = "Iklan"
+        ordering = ['position', 'order', 'start_date']
+    def __str__(self):
+        return f"{self.title} ({self.get_position_display()}) - {'Aktif' if self.is_active else 'Non-Aktif'}"

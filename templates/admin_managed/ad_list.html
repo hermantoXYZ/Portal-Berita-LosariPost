@@ -1,0 +1,120 @@
+{% extends "admin_managed/base.html" %}
+
+{% block content1 %}
+
+<div class="dashboard-content">
+	<div class="student-list-container">
+		<div class="list-header">
+			<div class="list-title">
+				<h2>{{ heading }}</h2>
+				<p>{{web_name}}</p>
+			</div>
+		</div>
+		<div class="list-filters">
+			<div class="table-actions">
+				<div class="action-group">
+					<a href="{% url 'app:ad_create' %}">
+						<button class="btn primary small">
+							<i class="ri-add-line"></i>
+							<span>Add Iklan</span>
+						</button>
+					</a>
+				</div>
+			</div>
+		</div>
+
+		<div class="student-table">
+			<table id="layananTable" class="display" style="width:100%">
+				<thead>
+				<tr>
+					<th style="white-space: nowrap;">No</th>
+					<th style="white-space: nowrap;">Banner</th>
+					<th style="white-space: nowrap;">Judul / Kampanye</th>
+					<th style="white-space: nowrap;">Pengiklan</th>
+					<th style="white-space: nowrap;">Posisi</th>
+					<th style="white-space: nowrap;">Urutan</th>
+					<th style="white-space: nowrap;">Status</th>
+					<th style="white-space: nowrap;">Mulai Tayang</th>
+					<th style="white-space: nowrap;">Berakhir</th>
+					<th style="white-space: nowrap;">Aksi</th>
+				</tr>
+				</thead>
+				<tfoot>
+				<tr>
+					<th>No</th>
+					<th>Banner</th>
+					<th>Judul / Kampanye</th>
+					<th>Pengiklan</th>
+					<th>Posisi</th>
+					<th>Urutan</th>
+					<th>Status</th>
+					<th>Mulai Tayang</th>
+					<th>Berakhir</th>
+					<th>Aksi</th>
+				</tr>
+				</tfoot>
+				<tbody>
+					{% for ad in ads %}
+					<tr>
+						<td>{{ forloop.counter }}</td>
+						<td>
+							{% if ad.image %}
+							<img src="{{ ad.image.url }}" alt="{{ ad.title }}" style="width:80px; height:48px; object-fit:cover; border-radius:4px;">
+							{% else %}
+							<span style="color:#aaa;">-</span>
+							{% endif %}
+						</td>
+						<td><a href="{% url 'app:ad_edit' ad.id %}">{{ ad.title|truncatechars:40 }}</a></td>
+						<td>{{ ad.advertiser|default:"-" }}</td>
+						<td>{{ ad.get_position_display }}</td>
+						<td>{{ ad.order }}</td>
+						<td>
+							{% if ad.is_active %}
+								<span style="color:#22c55e; font-weight:600;">Aktif</span>
+							{% else %}
+								<span style="color:#ef4444; font-weight:600;">Non-Aktif</span>
+							{% endif %}
+						</td>
+						<td>{{ ad.start_date|date:"d/m/Y H:i" }}</td>
+						<td>{{ ad.end_date|date:"d/m/Y H:i"|default:"-" }}</td>
+						<td>
+							{% if ad.id %}
+							<a href="{% url 'app:ad_edit' ad.id %}">
+								<button class="btn primary small"><i class="ri-pencil-fill"></i></button>
+							</a>
+							<form method="POST" action="{% url 'app:ad_toggle' ad.id %}" style="display: inline;">
+								{% csrf_token %}
+								<button type="submit" class="btn {% if ad.is_active %}danger{% else %}primary{% endif %} small"
+									title="{% if ad.is_active %}Nonaktifkan{% else %}Aktifkan{% endif %}">
+									<i class="ri-{% if ad.is_active %}pause-circle-line{% else %}play-circle-line{% endif %}"></i>
+								</button>
+							</form>
+							<form method="POST" action="{% url 'app:ad_delete' ad.id %}" style="display: inline;">
+								{% csrf_token %}
+								<button type="submit" class="btn danger small"
+									onclick="return confirm('Apakah Anda yakin ingin menghapus iklan ini?')">
+									<i class="ri-delete-bin-fill"></i>
+								</button>
+							</form>
+							{% else %}
+							<span style="color: red;">ID tidak valid</span>
+							{% endif %}
+						</td>
+					</tr>
+					{% empty %}
+					<tr>
+						<td colspan="10" style="text-align: center;">Belum ada data iklan</td>
+					</tr>
+					{% endfor %}
+				</tbody>
+			</table>
+		</div>
+	</div>
+</div>
+
+{% endblock content1 %}
+{% block script_costum %}
+<script>
+
+</script>
+{% endblock script_costum %}

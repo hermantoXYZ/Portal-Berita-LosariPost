@@ -7,13 +7,11 @@
     <meta name="robots" content="index, follow">
     <meta name="googlebot" content="index, follow">
     <meta name="google" content="notranslate">
-    <!-- Open Graph (Facebook, WhatsApp, LinkedIn) -->
     <meta property="og:title" content="{{ article.title }} - {{ web_title }}">
     <meta property="og:description" content="{{ article.content|striptags|truncatechars:160 }}">
     <meta property="og:image" content="https://losaripost.com{{ article.featured_image.url }}">
     <meta property="og:url" content="{{ request.build_absolute_uri }}">
     <meta property="og:type" content="news">
-    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ article.title }} - {{ web_title }}">
     <meta name="twitter:description" content="{{ article.content|striptags|truncatechars:160 }}">
@@ -33,9 +31,25 @@
                         <img src="{{ article.featured_image.url }}" alt="{{ article.title }}">
                         <figcaption>{% if article.caption_image %}{{ article.caption_image }} {% else %} Istimewa {% endif %}</figcaption>
                     </figure>
-                    <div class="article-content">
+                    <div class="article-content" id="article-body">
                     {{ article.content|safe }}  
                     </div>
+
+                    {% if ads_in_article %}
+                    <section id="in-article-ad-slot" class="article-ads my-4" aria-label="Iklan Artikel">
+                        {% for ad in ads_in_article %}
+                        <div class="article-ad-item">
+                            <a href="{{ ad.target_url|default:'#' }}" {% if ad.open_new_tab %}target="_blank" rel="noopener noreferrer"{% endif %} title="{{ ad.title }}">
+                                {% if ad.image %}
+                                <img src="{{ ad.image.url }}" alt="{{ ad.title }}" loading="lazy">
+                                {% endif %}
+                                <span class="article-ad-badge">Iklan</span>
+                            </a>
+                        </div>
+                        {% endfor %}
+                    </section>
+                    {% endif %}
+
                     <div class="article-meta">
                         <span><i class="fas fa-file-alt"></i>{{ article.content|wordcount }} Characters</span>
                     </div>
@@ -152,4 +166,33 @@
             </aside>
         </main>
     </div>
+
+{% if ads_in_article %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const articleBody = document.getElementById("article-body");
+    const adSlot = document.getElementById("in-article-ad-slot");
+    if (!articleBody || !adSlot) return;
+
+    const blocks = Array.from(articleBody.querySelectorAll(":scope > p, :scope > div"))
+        .filter(el => el.textContent.trim().length > 0);
+
+    if (blocks.length >= 2) {
+        const midIndex = Math.floor(blocks.length / 2) - 1;
+        blocks[midIndex].insertAdjacentElement("afterend", adSlot);
+        return;
+    }
+
+    const htmlParts = articleBody.innerHTML.split(/(?:<br\s*\/?>\s*){2,}/i);
+    if (htmlParts.length >= 2) {
+        const midPart = Math.floor(htmlParts.length / 2);
+        const topHalf = htmlParts.slice(0, midPart).join("<br><br>");
+        const bottomHalf = htmlParts.slice(midPart).join("<br><br>");
+        articleBody.innerHTML = topHalf;
+        articleBody.appendChild(adSlot);
+        articleBody.insertAdjacentHTML("beforeend", bottomHalf);
+    }
+});
+</script>
+{% endif %}
 {% endblock %}

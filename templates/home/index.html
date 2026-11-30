@@ -83,6 +83,21 @@
                     </ul>
                 </section>
 
+                {% if ads_sidebar %}
+                <section class="sidebar-ads" aria-label="Iklan Sidebar">
+                    {% for ad in ads_sidebar %}
+                    <div class="sidebar-ad-item">
+                        <a href="{{ ad.target_url|default:'#' }}" {% if ad.open_new_tab %}target="_blank" rel="noopener noreferrer"{% endif %} title="{{ ad.title }}">
+                            {% if ad.image %}
+                            <img src="{{ ad.image.url }}" alt="{{ ad.title }}" loading="lazy">
+                            {% endif %}
+                            <span class="sidebar-ad-badge">Iklan</span>
+                        </a>
+                    </div>
+                    {% endfor %}
+                </section>
+                {% endif %}
+
                  <section class="nasional">
                     <h2>CELEBES VOICE</h2>
                     <ul>

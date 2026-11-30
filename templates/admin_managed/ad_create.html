@@ -1,0 +1,124 @@
+{% extends "admin_managed/base.html" %}
+{% block content1 %}
+
+<div class="dashboard-content">
+    <div class="form-card">
+        <div class="form-header">
+            <div class="form-header-icon">
+                <i class="ri-advertisement-line"></i>
+            </div>
+            <div class="form-header-content">
+                <h2>Tambah Iklan Baru</h2>
+                <p>Silahkan isi form dibawah ini untuk menambahkan iklan baru.</p>
+            </div>
+        </div>
+
+        <form method="post" enctype="multipart/form-data" class="layanan-form">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="{{ form.title.id_for_label }}">Judul / Nama Kampanye <span class="required">*</span></label>
+                {{ form.title }}
+                {% if form.title.errors %}
+                    <div class="error-message">
+                        {% for error in form.title.errors %}<span>{{ error }}</span>{% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.advertiser.id_for_label }}">Nama Pengiklan / Klien</label>
+                {{ form.advertiser }}
+                <small class="form-help">Opsional — nama perusahaan atau klien pengiklan</small>
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.image.id_for_label }}">Banner Iklan <span class="required">*</span></label>
+                {{ form.image }}
+                {% if form.image.errors %}
+                    <div class="error-message">
+                        {% for error in form.image.errors %}<span>{{ error }}</span>{% endfor %}
+                    </div>
+                {% endif %}
+                <small class="form-help">Upload gambar banner (JPG, PNG, GIF, WebP)</small>
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.target_url.id_for_label }}">Link Tujuan (URL) <span class="required">*</span></label>
+                {{ form.target_url }}
+                {% if form.target_url.errors %}
+                    <div class="error-message">
+                        {% for error in form.target_url.errors %}<span>{{ error }}</span>{% endfor %}
+                    </div>
+                {% endif %}
+                <small class="form-help">URL lengkap tujuan saat banner diklik (contoh: https://example.com)</small>
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.position.id_for_label }}">Posisi Iklan <span class="required">*</span></label>
+                {{ form.position }}
+                {% if form.position.errors %}
+                    <div class="error-message">
+                        {% for error in form.position.errors %}<span>{{ error }}</span>{% endfor %}
+                    </div>
+                {% endif %}
+                <small class="form-help">Tentukan di mana iklan ini akan ditampilkan di halaman</small>
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.order.id_for_label }}">Urutan Tampil</label>
+                {{ form.order }}
+                <small class="form-help">Angka lebih kecil tampil lebih dahulu. Default: 0</small>
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.start_date.id_for_label }}">Tanggal Mulai Tayang <span class="required">*</span></label>
+                {{ form.start_date }}
+                {% if form.start_date.errors %}
+                    <div class="error-message">
+                        {% for error in form.start_date.errors %}<span>{{ error }}</span>{% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.end_date.id_for_label }}">Tanggal Berakhir</label>
+                {{ form.end_date }}
+                <small class="form-help">Opsional — kosongkan jika iklan tidak memiliki batas waktu</small>
+            </div>
+
+            <div class="form-group">
+                <label style="display:inline-flex; align-items:center; gap:0.6rem; cursor:pointer; font-weight:500; margin-bottom:0;">
+                    {{ form.open_new_tab }}
+                    <span>Buka di Tab Baru</span>
+                </label>
+                <small class="form-help" style="display:block; margin-top:0.25rem;">Jika dicentang, link iklan akan terbuka di tab baru</small>
+            </div>
+
+            <div class="form-group">
+                <label style="display:inline-flex; align-items:center; gap:0.6rem; cursor:pointer; font-weight:500; margin-bottom:0;">
+                    {{ form.is_active }}
+                    <span>Status Aktif</span>
+                </label>
+                <small class="form-help" style="display:block; margin-top:0.25rem;">Centang untuk menayangkan iklan ini secara langsung</small>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    <i class="ri-save-line"></i>
+                    Simpan Iklan
+                </button>
+                <a href="{% url 'app:ad_list' %}" class="btn btn-secondary">
+                    <i class="ri-arrow-left-line"></i>
+                    Kembali ke Daftar
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block script_costum %}
+<script></script>
+{% endblock %}

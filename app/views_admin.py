@@ -6,7 +6,7 @@ from datetime import datetime
 from django.core.exceptions import ObjectDoesNotExist
 from django.contrib.auth.models import User
 from django.http import JsonResponse
-from .models import Page, Article, Topic
+from .models import Page, Article, Topic, Advertisement
 from .forms_admin import formPageEdit, formPageCreate, formArticleCreate, formArticleEdit, formTopicCreate
 from uuid import UUID
 from .decorators_admin import admin_required, check_useradmin
@@ -214,6 +214,89 @@ def topic_delete(request, id):
         messages.success(request, 'Topic berhasil dihapus!')
         return redirect('app:topic_list')
     else:
-        # If accessed via GET, redirect to list with error message
         messages.error(request, 'Metode tidak diizinkan untuk menghapus page.')
         return redirect('app:topic_list')
+
+@check_useradmin
+@admin_required
+def ad_list(request):
+    ads = Advertisement.objects.all()
+    context = {
+        'ads': ads,
+        'title': 'Iklan List',
+        'heading': 'Manajemen Iklan',
+    }
+    return render(request, 'admin_managed/ad_list.html', context)
+
+
+@check_useradmin
+@admin_required
+def ad_create(request):
+    from .forms_admin import formAdvertisementCreate
+    if request.method == 'POST':
+        form = formAdvertisementCreate(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Iklan berhasil ditambahkan!')
+            return redirect('app:ad_list')
+        else:
+            messages.error(request, 'Terjadi kesalahan. Silakan periksa form Anda.')
+    else:
+        form = formAdvertisementCreate()
+
+    context = {
+        'form': form,
+        'title': 'Iklan List',
+        'heading': 'Tambah Iklan Baru',
+    }
+    return render(request, 'admin_managed/ad_create.html', context)
+
+
+@check_useradmin
+@admin_required
+def ad_edit(request, id):
+    from .forms_admin import formAdvertisementEdit
+    ad = get_object_or_404(Advertisement, id=id)
+    if request.method == 'POST':
+        form = formAdvertisementEdit(request.POST, request.FILES, instance=ad)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Iklan berhasil diperbarui!')
+            return redirect('app:ad_list')
+        else:
+            messages.error(request, 'Terjadi kesalahan. Silakan periksa form Anda.')
+    else:
+        form = formAdvertisementEdit(instance=ad)
+
+    context = {
+        'ad': ad,
+        'form': form,
+        'title': 'Iklan List',
+        'heading': 'Edit Iklan',
+    }
+    return render(request, 'admin_managed/ad_edit.html', context)
+
+
+@check_useradmin
+@admin_required
+def ad_delete(request, id):
+    ad = get_object_or_404(Advertisement, id=id)
+    if request.method == 'POST':
+        ad.delete()
+        messages.success(request, 'Iklan berhasil dihapus!')
+        return redirect('app:ad_list')
+    else:
+        messages.error(request, 'Metode tidak diizinkan untuk menghapus iklan.')
+        return redirect('app:ad_list')
+
+
+@check_useradmin
+@admin_required
+def ad_toggle(request, id):
+    ad = get_object_or_404(Advertisement, id=id)
+    if request.method == 'POST':
+        ad.is_active = not ad.is_active
+        ad.save()
+        status = 'diaktifkan' if ad.is_active else 'dinonaktifkan'
+        messages.success(request, f'Iklan berhasil {status}!')
+    return redirect('app:ad_list')

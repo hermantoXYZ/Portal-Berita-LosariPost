@@ -66,7 +66,8 @@ TEMPLATES = [
                 'django.contrib.messages.context_processors.messages',
                 'app.context_processors.web_name',
                 'django.template.context_processors.i18n',
-                'app.context_processors.versioned_static', #saya tambahkan untuk version stylesnya
+                'app.context_processors.versioned_static',
+                'app.context_processors.ads_context',
             ],
         },
     },
@@ -89,7 +90,7 @@ WSGI_APPLICATION = 'core.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'db_losaripost',
+        'NAME': 'losari',
         'USER': 'root',
         'PASSWORD': 'root_password_anda',
         'HOST': '127.0.0.1',

@@ -47,6 +47,9 @@
                    <li class="{% if title == 'Page List' %}active{% endif %}">
                         <a href="{% url 'app:page_list' %}"><i class="ri-file-list-line"></i>Halaman</a>
                    </li>
+                    <li class="{% if title == 'Iklan List' %}active{% endif %}">
+                        <a href="{% url 'app:ad_list' %}"><i class="ri-advertisement-line"></i>Iklan</a>
+                    </li>
                     <li class="{% if title == 'Profile' %}active{% endif %}">
                         <a href="{% url 'app:profile_admin' %}"><i class="ri-user-3-line"></i> Profile</a>
                     </li>

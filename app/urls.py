@@ -34,5 +34,11 @@ urlpatterns = [
     path('topic_create/', views_admin.topic_create, name='topic_create'),
     path('topic/delete/<uuid:id>/', views_admin.topic_delete, name='topic_delete'),
 
-    
+    # ADVERTISEMENT
+    path('iklan/', views_admin.ad_list, name='ad_list'),
+    path('iklan/create/', views_admin.ad_create, name='ad_create'),
+    path('iklan/edit/<uuid:id>/', views_admin.ad_edit, name='ad_edit'),
+    path('iklan/delete/<uuid:id>/', views_admin.ad_delete, name='ad_delete'),
+    path('iklan/toggle/<uuid:id>/', views_admin.ad_toggle, name='ad_toggle'),
+
 ]
