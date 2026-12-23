@@ -166,6 +166,10 @@ class Article(models.Model):
     created_at = models.DateTimeField(default=timezone.now)
     updated_at = models.DateTimeField(auto_now=True)
 
+    @property
+    def display_views(self):
+        return self.views_count + 500
+
     class Meta:
         ordering = ['-created_at']
 

@@ -13,40 +13,42 @@ def custom_404(request, exception):
     return render(request, "home/404.html", status=404)
 
 def index(request):
-    all_articles = Article.objects.filter( status='published', created_at__lte=timezone.now() ).order_by('-created_at')
-    headline_articles = Article.objects.filter(is_headline=True, status='published', created_at__lte=timezone.now()).order_by('-created_at')[:6]
-    makassar_raya_articles = Article.objects.filter(category__slug='makassar-raya', status='published', created_at__lte=timezone.now()).order_by('-created_at')[:4]
-    celebes_voice_articles = Article.objects.filter(category__slug='celebes-voice', status='published', created_at__lte=timezone.now()).order_by('-created_at')[:6]
-    hukum_articles = Article.objects.filter(category__slug='hukum', status='published', created_at__lte=timezone.now()).order_by('-created_at')[:6]
-    inspirasi_nusantara_articles = Article.objects.filter(category__slug='inspirasi-nusantara', status='published', created_at__lte=timezone.now()).order_by('-created_at')[:6]
-    lensa_budaya_articles = Article.objects.filter(category__slug='lensa-budaya', status='published', created_at__lte=timezone.now()).order_by('-created_at')[:6]
-    sport_hiburan_articles = Article.objects.filter(category__slug='sport-hiburan', status='published', created_at__lte=timezone.now()).order_by('-created_at')[:6]
-    teknologi_articles = Article.objects.filter(category__slug='teknologi', status='published', created_at__lte=timezone.now()).order_by('-created_at')[:6]
-    daerah_articles = Article.objects.filter(category__slug='daerah', status='published', created_at__lte=timezone.now()).order_by('-created_at')[:6]
-    politik = Article.objects.filter(category__slug='politik', status='published', created_at__lte=timezone.now()).order_by('-created_at')[:6]
-    news = Article.objects.filter(category__slug='news', status='published', created_at__lte=timezone.now()).order_by('-created_at')
-    popular_articles = Article.objects.filter(status='published', created_at__lte=timezone.now()).order_by('-views_count')[:7]
-    category_list_variabel = Category.objects.all()
-    paginator = Paginator(all_articles, 6)
+    now = timezone.now()
+    published_articles = Article.objects.filter(
+        status='published',
+        created_at__lte=now
+    ).order_by('-created_at')
+
+    # Pagination per 40 artikel
+    paginator = Paginator(published_articles, 70)
     page = request.GET.get('page')
-
-    print("Created at:", Article.objects.first().created_at)
-    print("Sekarang  :", timezone.now())
-
-    
     try:
         articles = paginator.page(page)
     except PageNotAnInteger:
         articles = paginator.page(1)
     except EmptyPage:
         articles = paginator.page(paginator.num_pages)
+
+    headline_articles = published_articles.filter(is_headline=True)[:6]
+    makassar_raya_articles = published_articles.filter(category__slug='makassar-raya')[:4]
+    celebes_voice_articles = published_articles.filter(category__slug='celebes-voice')[:6]
+    hukum_articles = published_articles.filter(category__slug='hukum')[:6]
+    inspirasi_nusantara_articles = published_articles.filter(category__slug='inspirasi-nusantara')[:6]
+    lensa_budaya_articles = published_articles.filter(category__slug='lensa-budaya')[:6]
+    sport_hiburan_articles = published_articles.filter(category__slug='sport-hiburan')[:6]
+    teknologi_articles = published_articles.filter(category__slug='teknologi')[:6]
+    daerah_articles = published_articles.filter(category__slug='daerah')[:6]
+    politik = published_articles.filter(category__slug='politik')[:6]
+    news = published_articles.filter(category__slug='news')[:6]
     
-    featured_article = Article.objects.filter(status='published').order_by('-created_at').first()
+    popular_articles = published_articles.order_by('-views_count')[:7]
+    featured_article = published_articles.first()
+    category_list_variabel = Category.objects.all()
 
     context = {
         'article_list': articles,
-        'featured_article': featured_article,
         'paginator': paginator,
+        'featured_article': featured_article,
         'headline_articles': headline_articles,
         'makassar_raya_articles': makassar_raya_articles,
         'celebes_voice_articles': celebes_voice_articles,
@@ -61,7 +63,7 @@ def index(request):
         'popular_articles': popular_articles,
         'category_list': category_list_variabel,
     }
-    return render(request,'home/index.html', context) 
+    return render(request, 'home/index.html', context)
 
 
 def article_detail(request, slug, category_slug, unique_id):
@@ -222,13 +224,11 @@ def loginView(request):
         'heading': 'Login',
     }
     if request.method == "POST":
-        print (request.POST)
         username_in = request.POST['username']
         password_in = request.POST['password']
         user = authenticate(request, username=username_in, password=password_in)        
         if user is not None:
             login(request, user)
-            print(user)
             messages.success(request, 'Selamat Datang!')
             return redirect('/dashboard/')
         else:

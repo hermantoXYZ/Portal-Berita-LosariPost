@@ -73,7 +73,7 @@ class formArticleCreate(forms.ModelForm):
     content = forms.CharField(widget=SummernoteWidget())
     class Meta:
         model = Article
-        fields = ['title', 'created_at', 'slug', 'category', 'topic', 'content', 'featured_image', 'caption_image', 'status', 'is_headline']
+        fields = ['title', 'created_at', 'slug', 'category', 'topic', 'content', 'featured_image', 'caption_image', 'status', 'is_headline','views_count']
         widgets = {
             'title': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Masukkan Judul Artikel'}),
             'slug': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Slug/URL Artikel (Boleh dikosongkan)'}),
@@ -84,13 +84,14 @@ class formArticleCreate(forms.ModelForm):
             'caption_image': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Masukkan Keterangan Gambar (Opsional)'}),
             'status': forms.Select(attrs={'class': 'form-control'}),
             'is_headline': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
+            'views_count': forms.NumberInput(attrs={'class': 'form-control', 'min': '0', 'placeholder': 'Jumlah Views'}),
         }
 
 class formArticleEdit(forms.ModelForm):
     content = forms.CharField(widget=SummernoteWidget())
     class Meta:
         model = Article
-        fields = ['title', 'slug', 'category', 'topic', 'content', 'featured_image', 'caption_image', 'status','created_at', 'is_headline']
+        fields = ['title', 'slug', 'category', 'topic', 'content', 'featured_image', 'caption_image', 'status','created_at', 'is_headline', 'views_count']
         widgets = {
             'title': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Masukkan Judul Artikel'}),
             'slug': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Slug/URL Artikel (Boleh dikosongkan)'}),
@@ -101,6 +102,7 @@ class formArticleEdit(forms.ModelForm):
             'caption_image': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Masukkan Keterangan Gambar (Opsional)'}),
             'status': forms.Select(attrs={'class': 'form-control'}),
             'is_headline': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
+            'views_count': forms.NumberInput(attrs={'class': 'form-control', 'min': '0', 'placeholder': 'Jumlah Views'}),
         }
 
 

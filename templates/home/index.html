@@ -10,6 +10,39 @@
     <meta name="news_keywords" content="LosariPost, Berita Terkini, Berita Terpopuler, Info Berita Terupdate, PSM, info Bola" />
 {% endblock %}
 {% block content %}
+<style>
+    .pagination-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        margin-top: 25px;
+        margin-bottom: 15px;
+        flex-wrap: wrap;
+    }
+    .pagination-container a,
+    .pagination-container span.current-page {
+        padding: 8px 14px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        color: #333;
+        background-color: #fff;
+        transition: all 0.2s ease;
+    }
+    .pagination-container a:hover {
+        background-color: #f0f0f0;
+        border-color: #bbb;
+    }
+    .pagination-container span.current-page {
+        background-color: #d32f2f;
+        color: #fff;
+        border-color: #d32f2f;
+    }
+</style>
+
         <main class="main-grid">
             <div class="main-content">
                 <section class="hero-slider">
@@ -51,8 +84,28 @@
         {% else %}
         <p>Tidak ada artikel</p>
         {% endif %}
-                
                     </div>
+
+                    <!-- NAVIGASI HALAMAN (PAGINATION) -->
+                    {% if article_list.has_other_pages %}
+                    <div class="pagination-container">
+                        {% if article_list.has_previous %}
+                            <a href="?page={{ article_list.previous_page_number }}">&laquo; Sebelumnya</a>
+                        {% endif %}
+
+                        {% for num in article_list.paginator.page_range %}
+                            {% if article_list.number == num %}
+                                <span class="current-page">{{ num }}</span>
+                            {% elif num > article_list.number|add:'-3' and num < article_list.number|add:'3' %}
+                                <a href="?page={{ num }}">{{ num }}</a>
+                            {% endif %}
+                        {% endfor %}
+
+                        {% if article_list.has_next %}
+                            <a href="?page={{ article_list.next_page_number }}">Selanjutnya &raquo;</a>
+                        {% endif %}
+                    </div>
+                    {% endif %}
                 </section>
             </div>       
 <!-- SIDEBAR -->      

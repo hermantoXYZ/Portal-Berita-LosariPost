@@ -19,11 +19,17 @@ def web_name(request):
         'created_by': 'hermantoXYZ',
     }
 
+# def versioned_static(request):
+#     import time
+#     return {
+#         'STATIC_VERSION': int(time.time())
+#     }
+
 def versioned_static(request):
-    import time
     return {
-        'STATIC_VERSION': int(time.time())
+        'STATIC_VERSION': '1.2'
     }
+
 
 
 def ads_context(request):
